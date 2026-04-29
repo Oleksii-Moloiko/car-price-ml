@@ -3,7 +3,7 @@ import logging
 import numpy as np
 
 from app.schemas import CarFeatures, PredictionResponse
-from ml.predict import predict
+from ml.predict import predict, load_model
 from ml.explain import explain_prediction
 
 
@@ -32,3 +32,18 @@ def predict_price(features: CarFeatures):
         confidence=confidence,
         top_features=top_features,
     )
+
+
+@app.get("/health")
+def health_check():
+    try:
+        load_model()
+        model_loaded = True
+    except Exception:
+        model_loaded = False
+
+    return {
+        "status": "ok",
+        "model_loaded": model_loaded,
+        "model_version": "v1",
+    }
