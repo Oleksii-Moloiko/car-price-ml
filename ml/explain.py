@@ -45,4 +45,7 @@ def explain_prediction(data: dict, top_n: int = 5):
         )[:top_n]
     )
 
-    return top_features
+    return {
+        feature: round(float(value), 2)
+        for feature, value in top_features.items()
+    }
