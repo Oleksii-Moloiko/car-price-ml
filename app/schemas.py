@@ -4,7 +4,10 @@ from pydantic import BaseModel, Field
 class CarFeatures(BaseModel):
     symboling: int
 
-    CarName: str = Field(..., example="bmw x5")
+    CarName: str = Field(
+        ...,
+        json_schema_extra={"example": "bmw x5"}
+    )
 
     fueltype: str
     aspiration: str

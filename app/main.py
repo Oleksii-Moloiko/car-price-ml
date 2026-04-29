@@ -20,7 +20,7 @@ def root():
 
 @app.post("/predict", response_model=PredictionResponse)
 def predict_price(features: CarFeatures):
-    data = features.dict()
+    data = features.model_dump()
 
     logger.info("Received request: %s", data)
 
