@@ -1,10 +1,12 @@
 from fastapi import FastAPI
 import logging
 import numpy as np
+import json
 
 from app.schemas import CarFeatures, PredictionResponse
 from ml.predict import predict, load_model
 from ml.explain import explain_prediction
+from ml.config import MODELS_DIR
 
 
 logging.basicConfig(level=logging.INFO)
@@ -18,7 +20,7 @@ def root():
     return {"message": "Car Price Prediction API is running"}
 
 
-@app.post("/predict", response_model=PredictionResponse)
+@app.post("/api/v1/predict", response_model=PredictionResponse)
 def predict_price(features: CarFeatures):
     data = features.model_dump()
 
@@ -33,6 +35,13 @@ def predict_price(features: CarFeatures):
         top_features=top_features,
     )
 
+@app.get("/model-info")
+def model_info():
+    try:
+        with open(MODELS_DIR / "model_metadata.json") as f:
+            return json.load(f)
+    except Exception:
+        return {"error": "metadata not found"}
 
 @app.get("/health")
 def health_check():
@@ -47,3 +56,4 @@ def health_check():
         "model_loaded": model_loaded,
         "model_version": "v1",
     }
+

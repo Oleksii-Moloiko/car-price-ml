@@ -1,7 +1,9 @@
 import logging
 import joblib
 import pandas as pd
+import json
 
+from datetime import datetime
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error
 from sklearn.model_selection import GridSearchCV, train_test_split
@@ -72,6 +74,19 @@ def train_model():
 
     MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(best_model, MODEL_PATH)
+
+    metadata = {
+        "model_version": "v1",
+        "model_type": "RandomForestRegressor",
+        "mae": round(mae, 2),
+        "rmse": round(rmse, 2),
+        "trained_at": datetime.utcnow().isoformat(),
+    }
+
+    metadata_path = MODEL_PATH.parent / "model_metadata.json"
+
+    with open(metadata_path, "w") as f:
+        json.dump(metadata, f, indent=2)
 
     logger.info("Model saved to %s", MODEL_PATH)
 
