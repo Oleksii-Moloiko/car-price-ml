@@ -32,7 +32,7 @@ def test_predict_endpoint():
         "highwaympg": 28
     }
 
-    response = client.post("/predict", json=payload)
+    response = client.post("/api/v1/predict", json=payload)
 
     assert response.status_code == 200
 
