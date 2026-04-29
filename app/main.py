@@ -4,6 +4,7 @@ import numpy as np
 
 from app.schemas import CarFeatures, PredictionResponse
 from ml.predict import predict
+from ml.explain import explain_prediction
 
 
 logging.basicConfig(level=logging.INFO)
@@ -23,12 +24,11 @@ def predict_price(features: CarFeatures):
 
     logger.info("Received request: %s", data)
 
-    price = predict(data)
-
-    # fake confidence (потім замінимо на нормальний)
-    confidence = float(np.clip(1 - (price / 100000), 0.5, 0.95))
+    price, confidence = predict(data)
+    top_features = explain_prediction(data)
 
     return PredictionResponse(
         price=price,
         confidence=confidence,
+        top_features=top_features,
     )

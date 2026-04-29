@@ -37,3 +37,4 @@ class CarFeatures(BaseModel):
 class PredictionResponse(BaseModel):
     price: float
     confidence: float
+    top_features: dict
