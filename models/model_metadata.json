@@ -3,5 +3,5 @@
   "model_type": "RandomForestRegressor",
   "mae": 1315.66,
   "rmse": 1874.47,
-  "trained_at": "2026-04-29T16:47:46.351147"
+  "trained_at": "2026-04-29T17:50:11.732925"
 }
