@@ -1,3 +1,5 @@
+
+from functools import lru_cache
 import joblib
 import pandas as pd
 import numpy as np
@@ -8,14 +10,9 @@ from ml.preprocess import extract_brand
 
 _model = None
 
-
+@lru_cache(maxsize=1)
 def load_model():
-    global _model
-
-    if _model is None:
-        _model = joblib.load(MODEL_PATH)
-
-    return _model
+    return joblib.load(MODEL_PATH)
 
 
 def predict(data: dict):
