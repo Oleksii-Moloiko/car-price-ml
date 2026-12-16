@@ -1,6 +1,6 @@
 # 🚗 Car Price Prediction API
 
-Production-ready Machine Learning API for predicting used car prices based on vehicle technical characteristics.
+Machine Learning API for predicting used car prices based on vehicle technical characteristics.
 
 The project demonstrates the full lifecycle of an ML-powered backend service: data preprocessing, model training, prediction API, explainability, confidence estimation, testing, Dockerization, and CI/CD.
 
